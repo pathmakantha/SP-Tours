@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme-provider";
 import { DraftProvider } from "@/components/draft-context";
+import { MotionBoot } from "@/components/motion/motion-boot";
+import { MotionProviders } from "@/components/motion/motion-providers";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -60,9 +62,12 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans">
+        <MotionBoot />
         <ThemeProvider>
           <NextIntlClientProvider>
-            <DraftProvider>{children}</DraftProvider>
+            <MotionProviders>
+              <DraftProvider>{children}</DraftProvider>
+            </MotionProviders>
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

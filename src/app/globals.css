@@ -177,6 +177,60 @@
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Motion system
+   --------------------------------------------------------------------------- */
+
+/* Lenis: native smooth-scroll must be off while Lenis interpolates. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Above-the-fold elements wait in their pre-entrance state when <html> has
+   the `motion` class (added before first paint, see MotionBoot). The entrance
+   timeline takes over with inline styles and removes the attribute. If the
+   script never runs, the failsafe shows everything after a moment. */
+.motion [data-enter] {
+  opacity: 0;
+  animation: motion-failsafe 0.01s linear 3.2s forwards;
+}
+@keyframes motion-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+/* SplitText line masks: keep descenders and accents inside the clip. */
+.rt-line {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Frosted glass, used by the header, menus and floating product UI. */
+.glass {
+  background: color-mix(in oklab, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px);
+  backdrop-filter: saturate(1.6) blur(18px);
+}
+
+/* Smart Match: scrubbed sequence is desktop-only; everywhere else shows the
+   finished demo. */
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  [data-sm-desktop-only] {
+    display: none !important;
+  }
+}
+
 @keyframes reveal-in {
   from {
     opacity: 0;
@@ -226,4 +280,20 @@
   @page {
     margin: 16mm;
   }
+}
+
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* Denser glass for panels that sit over busy imagery (menus). */
+.glass-strong {
+  background: color-mix(in oklab, var(--bg) 93%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(24px);
+  backdrop-filter: saturate(1.4) blur(24px);
 }

@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BrandMark } from "@/components/site-header";
+import { CinematicCta } from "@/components/cinematic-cta";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -24,40 +25,14 @@ export async function SiteFooter() {
 
   return (
     <>
-      {/* Closing call to action */}
-      <section
-        aria-labelledby="cta-h"
-        className="px-[clamp(10px,2vw,28px)] pt-[clamp(72px,10vh,120px)] pb-[clamp(10px,2vw,28px)]"
-      >
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-6 rounded-[clamp(18px,2vw,28px)] bg-[#0B6E69] p-[clamp(32px,5vw,64px)] text-white">
-          <div>
-            <h2
-              id="cta-h"
-              className="max-w-[20ch] text-[clamp(28px,3.6vw,48px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
-            >
-              {t("ftH")}
-            </h2>
-            <p className="mt-3 text-base text-white/86">{t("ftReply")}</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener"
-              className="flex min-h-[54px] items-center gap-2.5 rounded-xl bg-white px-6 text-base font-bold text-[#0B6E69] hover:text-[#0E1B1D]"
-            >
-              <span className="h-[9px] w-[9px] flex-none rounded-full bg-[#1E7A48]" />
-              {t("ftCta")}
-            </a>
-            <a
-              href={`tel:${CONTACT_TEL}`}
-              className="flex min-h-[54px] items-center rounded-xl border-[1.5px] border-white/60 px-5.5 text-base font-bold text-white hover:border-white hover:text-white"
-            >
-              {CONTACT_PHONE}
-            </a>
-          </div>
-        </div>
-      </section>
+      <CinematicCta
+        heading={t("ftH")}
+        reply={t("ftReply")}
+        waHref={waHref}
+        waLabel={t("ftCta")}
+        phoneHref={`tel:${CONTACT_TEL}`}
+        phoneLabel={CONTACT_PHONE}
+      />
 
       <footer
         id="contact"
