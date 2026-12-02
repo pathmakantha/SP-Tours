@@ -10,6 +10,7 @@ import {
 } from "react";
 import { INTERESTS, PACES } from "@/lib/site-data";
 import { DEFAULT_DRAFT } from "@/lib/trip-planner";
+import { scrollToElement } from "@/lib/motion/scroll";
 import type { DraftState, Starter } from "@/lib/types";
 
 const STORAGE_KEY = "sptours.draft";
@@ -162,8 +163,7 @@ export function useDraft() {
 export function scrollToPlanner() {
   const el = document.getElementById("planner");
   if (!el) return;
-  window.scrollTo({
-    top: el.getBoundingClientRect().top + window.scrollY - 66,
-    behavior: "smooth",
-  });
+  // Goes through Lenis when smooth scrolling is active, so pinned sections
+  // stay in sync; native (and instant with reduced motion) otherwise.
+  scrollToElement(el, 66);
 }
